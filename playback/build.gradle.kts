@@ -5,8 +5,11 @@ plugins {
 }
 
 android {
-  buildFeatures {
-    androidResources = true
+  androidResources {
+    enable = true
+  }
+  kotlinOptions {
+    freeCompilerArgs += "-Xextended-compiler-checks"
   }
 }
 
@@ -20,6 +23,9 @@ dependencies {
   implementation(projects.data)
   implementation(projects.pref)
 
+  // Changed implementation to api because classes in this module expose types from sleepTimer in their public API (interfaces/supertypes)
+  api(projects.sleepTimer)
+
   implementation(libs.androidxCore)
   implementation(libs.datastore)
   implementation(libs.coroutines.guava)
@@ -31,8 +37,6 @@ dependencies {
   implementation(libs.media3.session)
 
   testImplementation(libs.bundles.testing.jvm)
-  testImplementation(libs.media3.testUtils.core)
-  testImplementation(libs.media3.testUtils.robolectric)
   testImplementation(libs.media3.testUtils.core)
   testImplementation(libs.media3.testUtils.robolectric)
 }
