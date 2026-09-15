@@ -1,9 +1,11 @@
+import com.android.build.api.dsl.LibraryExtension
+
 plugins {
   id("voice.library")
 }
 
-android {
-  buildFeatures {
-    androidResources = true
+extensions.configure<LibraryExtension> {
+  androidResources.apply {
+    enable = true
   }
 }
