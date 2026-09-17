@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.LibraryExtension
+
 plugins {
   id("voice.library")
   id("voice.compose")
@@ -8,7 +10,10 @@ anvil {
   generateDaggerFactories.set(true)
 }
 
-android.buildFeatures.androidResources = true
+extensions.configure<LibraryExtension> {
+  androidResources.apply {
+  }
+}
 
 dependencies {
   implementation(projects.common)
